@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Upload Images</title>
+</head>
+<body>
+  <h1>Image Upload Demo</h1>
+
+  <!-- Profile Upload -->
+  <h2>Upload Profile Image</h2>
+  <form id="profileForm" method="POST" enctype="multipart/form-data">
+    <label>Customer ID: </label>
+    <input type="text" id="profileCustomerId" name="customerId" required />
+    <br><br>
+
+    <label>Select Profile Image: </label>
+    <input type="file" name="image" accept="image/png, image/jpeg, image/jpg" required />
+    <br><br>
+
+    <button type="submit">Upload Profile</button>
+  </form>
+
+  <hr>
+
+  <!-- Service Upload -->
+  <h2>Upload Service Image</h2>
+  <form id="serviceForm" method="POST" enctype="multipart/form-data">
+    <label>Customer ID: </label>
+    <input type="text" id="serviceCustomerId" name="customerId" required />
+    <br><br>
+
+    <label>Service No (1–4): </label>
+    <input type="number" id="serviceNo" name="serviceNo" min="1" max="4" required />
+    <br><br>
+
+    <label>Select Service Image: </label>
+    <input type="file" name="image" accept="image/png, image/jpeg, image/jpg" required />
+    <br><br>
+
+    <button type="submit">Upload Service</button>
+  </form>
+
+  <script>
+    // Profile form
+    document.getElementById("profileForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const customerId = document.getElementById("profileCustomerId").value.trim();
+      if (!customerId) {
+        alert("Please enter customer ID");
+        return;
+      }
+      this.action = `/api/upload/profile/${customerId}`;
+      this.submit();
+    });
+
+    // Service form
+    document.getElementById("serviceForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const customerId = document.getElementById("serviceCustomerId").value.trim();
+      const serviceNo = document.getElementById("serviceNo").value.trim();
+      if (!customerId || !serviceNo) {
+        alert("Please enter both customer ID and service number");
+        return;
+      }
+      if (serviceNo < 1 || serviceNo > 4) {
+        alert("Service number must be between 1 and 4");
+        return;
+      }
+      this.action = `/api/upload/service/${customerId}/${serviceNo}`;
+      this.submit();
+    });
+  </script>
+</body>
+</html>
